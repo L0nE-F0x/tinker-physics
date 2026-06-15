@@ -44,8 +44,12 @@ export function createScene(canvas) {
   scene.environmentIntensity = 0.85;
 
   const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 300);
-  camera.position.set(0, 1.0, 25.5);
+  camera.position.set(0, 1.0, 22);
   camera.lookAt(0, 0, 0);
+
+  // The palette panel covers the left ~240px; pan the camera so the stage is
+  // centred in the *free* area to its right (no dead space on the right edge).
+  const PALETTE_PX = 240;
 
   // ---- Lights -------------------------------------------------------------
   const hemi = new THREE.HemisphereLight(0xbcd0ff, 0x20222e, 0.7);
@@ -149,6 +153,12 @@ export function createScene(canvas) {
     finalComposer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    // Pan so world-x 0 lands at the centre of the area right of the palette.
+    const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * Math.abs(camera.position.z);
+    const visW = visH * camera.aspect;
+    const panX = w > 720 ? (PALETTE_PX * 0.5) * (visW / w) : 0; // skip on small screens
+    camera.position.x = -panX;
+    camera.lookAt(-panX, 0, 0);
   }
   window.addEventListener('resize', resize);
   resize();

@@ -12,6 +12,8 @@
   --stop: #ff6b6b;
   --shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
   --radius: 16px;
+  /* horizontal nudge so centred UI sits over the play area, not the palette */
+  --stage-shift: 120px;
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
@@ -177,7 +179,7 @@ body {
 .toolbar {
   position: fixed;
   bottom: 18px;
-  left: 50%;
+  left: calc(50% + var(--stage-shift));
   transform: translateX(-50%);
   display: flex;
   align-items: center;
@@ -262,7 +264,7 @@ body {
 .hint {
   position: fixed;
   top: 16px;
-  left: 50%;
+  left: calc(50% + var(--stage-shift));
   transform: translateX(-50%);
   display: flex;
   gap: 8px;
@@ -300,7 +302,7 @@ body {
 .toast {
   position: fixed;
   top: 64px;
-  left: 50%;
+  left: calc(50% + var(--stage-shift));
   transform: translateX(-50%) translateY(-12px);
   padding: 14px 26px;
   border-radius: 14px;
@@ -403,7 +405,7 @@ body {
 .banner {
   position: fixed;
   top: 14px;
-  left: 50%;
+  left: calc(50% + var(--stage-shift));
   transform: translateX(-50%) translateY(-12px);
   display: none;
   align-items: center;
@@ -626,6 +628,9 @@ body {
 }
 
 @media (max-width: 720px) {
+  :root {
+    --stage-shift: 0px; /* camera doesn't pan on small screens either */
+  }
   .palette {
     width: 168px;
   }

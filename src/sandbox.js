@@ -10,7 +10,7 @@ const FIXED_DT = 1 / 120;
 
 // Build-area bounds (world units). Everything lives on the z = 0 plane.
 export const STAGE = {
-  halfW: 12.5,
+  halfW: 15.5,
   halfH: 7.5,
   floorTop: -6.6,
   depth: 1.0
