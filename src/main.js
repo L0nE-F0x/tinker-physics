@@ -18,7 +18,7 @@ const HINTS = {
 
 const solved = new Set();
 
-async function boot() {
+export async function boot() {
   const canvas = document.getElementById('stage');
   await initPhysics();
   initAudio();
@@ -210,5 +210,3 @@ function seedDemo(sb) {
   sb.addObject('bell', 9.6, -2.6);
   sb.addObject('basket', 9.6, -6.0);
 }
-
-boot();

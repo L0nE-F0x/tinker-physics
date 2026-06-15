@@ -2,21 +2,97 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1020" />
-    <title>Tinker — A Physics Sandbox</title>
+
+    <title>Tinker — A 3D Physics Sandbox</title>
+    <meta
+      name="description"
+      content="Build wild Rube-Goldberg machines in a 3D physics sandbox. Drag pieces in, hit Action, and watch them go. 54 pieces, 10 puzzles, real physics — free in your browser."
+    />
+
+    <!-- icons -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tinker — A 3D Physics Sandbox" />
+    <meta
+      property="og:description"
+      content="Build wild Rube-Goldberg machines and watch real physics play out. 54 pieces, 10 puzzles, fire, gears & sound — free in your browser."
+    />
+    <meta property="og:image" content="https://tinker-physics.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://tinker-physics.netlify.app/" />
+    <meta property="og:site_name" content="Tinker" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tinker — A 3D Physics Sandbox" />
+    <meta
+      name="twitter:description"
+      content="Build wild Rube-Goldberg machines and watch real physics play out. Free in your browser."
+    />
+    <meta name="twitter:image" content="https://tinker-physics.netlify.app/og-image.png" />
   </head>
   <body>
-    <div id="app">
+    <!-- ====================== LANDING ====================== -->
+    <main id="landing" class="landing">
+      <div class="landing__bg" aria-hidden="true"></div>
+      <section class="hero">
+        <div class="hero__badge">▶ Play free · in your browser</div>
+        <h1 class="hero__title">Tinker</h1>
+        <p class="hero__tagline">Build wild physics contraptions.</p>
+        <p class="hero__desc">
+          A drag-and-drop Rube-Goldberg sandbox with real physics. Arrange ramps, balls, fans,
+          fire, gears and more — then hit <b>Action</b> and watch the chain reaction unfold.
+        </p>
+
+        <div class="hero__features">
+          <span>🧰 54 pieces</span>
+          <span>🧩 10 puzzles</span>
+          <span>🔥 fire &amp; fuses</span>
+          <span>⚙️ gears &amp; machines</span>
+          <span>🔊 sound</span>
+        </div>
+
+        <div class="hero__actions">
+          <button id="enter" class="cta cta--go">▶ Enter Game</button>
+          <button id="howto" class="cta">❔ How to Play</button>
+        </div>
+
+        <p class="hero__foot">Made for curious kids (and grown-ups) to learn physics by tinkering.</p>
+      </section>
+    </main>
+
+    <!-- ====================== INSTRUCTIONS ====================== -->
+    <div id="instructions" class="sheet" hidden>
+      <div class="sheet__card">
+        <button id="howClose" class="sheet__close" aria-label="Close">✕</button>
+        <h2>How to Play</h2>
+        <ol class="howto">
+          <li><b>Pick a piece</b> from the palette on the left, then <b>click the stage</b> to drop it in.</li>
+          <li><b>Rotate</b> with the scroll wheel or the <kbd>[</kbd> <kbd>]</kbd> keys while placing or when a piece is selected.</li>
+          <li><b>Move</b> a piece by dragging it; <b>delete</b> it with the <kbd>Delete</kbd> key or the 🗑 button.</li>
+          <li>Press <b>Action ▶</b> to start the simulation — gravity, collisions and chain reactions take over. Press <b>Stop</b> to edit again.</li>
+          <li>While it runs, you can <b>grab and fling</b> pieces with the mouse.</li>
+          <li>Tap <b>📚 Puzzles</b> for challenges with a target and a piece budget — beat <b>par</b> for ⭐⭐⭐. Stuck? Hit <b>💡 Hint</b>.</li>
+        </ol>
+        <p class="howto__tip">💡 Try the candle + fuse + rope, the cannon, the pulley, and Newton's cradle. Mix anything!</p>
+        <button id="howEnter" class="cta cta--go">▶ Let's build!</button>
+      </div>
+    </div>
+
+    <!-- ====================== GAME ====================== -->
+    <div id="app" hidden>
       <canvas id="stage"></canvas>
     </div>
-    <div id="loading" class="loading">
+    <div id="loading" class="loading" hidden>
       <div class="loading__spinner"></div>
       <div class="loading__text">Warming up the physics engine…</div>
     </div>
-    <script type="module" src="/src/main.js"></script>
+
+    <script type="module" src="/src/landing.js"></script>
   </body>
 </html>
